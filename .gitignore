@@ -1,2 +1,6 @@
 app_old.js
 app_backup_broken.js
+node_modules/
+android/.gradle/
+android/build/
+android/app/build/
