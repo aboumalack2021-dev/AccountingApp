@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b132b">
+  <meta name="description" content="محاسبي — إدارة الحسابات والعمليات والتقارير المالية">
+  <title>محاسبي</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Chart.js ومكتبة النسب المئوية -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+  <!-- تصدير Excel (SheetJS) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<div id="app">
+  <!-- الشريط العلوي -->
+ <header class="app-header">
+  <button class="brand-icon" onclick="nav('home')" aria-label="الرئيسية">م</button>
+  <div class="brand-text"><b>محاسبي</b><span>إدارة حساباتك بسهولة</span></div>
+  <div class="header-actions">
+    <!-- زر تبديل اللغة -->
+
+    <button class="round-btn lang-toggle" onclick="toggleLanguage()" aria-label="تبديل اللغة">
+  <span id="langLabel">لغة🌐 </span>
+</button>
+
+
+    <!-- زر القائمة المنسدلة -->
+    <div class="dropdown-wrapper">
+      <button class="round-btn" onclick="toggleHeaderDropdown()" aria-label="القائمة الرئيسية">☰</button>
+      <div id="headerDropdownMenu" class="dropdown-menu">
+  
+  <button onclick="closeHeaderDropdown(); nav('settings');">⚙️ <span data-i18n="settings">الإعدادات</span></button>
+ <button onclick="closeHeaderDropdown(); showAppLockSettings();">🔒 <span data-i18n="appLock">تغيير كلمة المرور او الغاءها</span></button>
+        <button class="round-btn" onclick="lockApp()" aria-label="تغيير كلمة المرور او الغاءها">🔒</button>
+        <button onclick="closeHeaderDropdown(); nav('accounts');">♙ <span data-i18n="accounts">الحسابات والتصنيفات</span></button>
+  <button onclick="closeHeaderDropdown(); nav('transactions');">▤ <span data-i18n="transactions">سجل العمليات</span></button>
+  <button onclick="closeHeaderDropdown(); showHelp();">📖 <span data-i18n="help">دليل المساعدة</span></button>
+  <button onclick="closeHeaderDropdown(); showAboutUs();">ℹ️ <span data-i18n="about">من نحن</span></button>
+</>
+        
+        <!-- داخل <div id="headerDropdownMenu" class="dropdown-menu"> -->
+     </div>
+      
+      </div>
+    </div>
+  </div>
+</header>
+
+  <!-- منطقة المحتوى -->
+  <main id="screen" class="screen"></main>
+
+  <!-- قائمة الإضافة العائمة --><div class="fab-container" id="fabContainer">
+  <div class="fab-menu">
+    <button class="fab-item debt" onclick="toggleFab(); nav('debt');">
+      <span class="fab-icon">🤝</span>
+      <span class="fab-label" data-i18n="quickDebt">مديونية</span>
+    </button>
+    <button class="fab-item income" onclick="toggleFab(); nav('income');">
+      <span class="fab-icon">＋</span>
+      <span class="fab-label" data-i18n="quickIncome">إيراد</span>
+    </button>
+    <button class="fab-item expense" onclick="toggleFab(); nav('expense');">
+      <span class="fab-icon">−</span>
+      <span class="fab-label" data-i18n="quickExpense">مصروف</span>
+    </button>
+    <button class="fab-item transfer" onclick="toggleFab(); nav('transfer');">
+      <span class="fab-icon">⇄</span>
+      <span class="fab-label" data-i18n="quickTransfer">تحويل</span>
+    </button>
+  </div>
+</div>
+
+  <!-- شريط التنقل السفلي -->
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button onclick="nav('home')" data-screen="home" id="navHomeBtn" class="active">
+      <span>⌂</span>
+      <small data-i18n="navHome">الرئيسية</small>
+    </button>
+    <div class="fab-nav-holder">
+      <button class="fab-main-btn" id="fabMainBtn" onclick="toggleFab(event)" aria-label="إضافة عملية">
+        <span class="fab-plus">＋</span>
+        <small class="fab-text" data-i18n="navAdd">إضافة</small>
+      </button>
+    </div>
+    <button onclick="openReportsHub()" data-screen="reports" id="navReportsBtn">
+      <span>📊</span>
+      <small data-i18n="navReports">التقارير</small>
+    </button>
+  </nav>
+</div>
+
+<!-- عناصر مساعدة -->
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFileInput" accept=".json" style="display: none;" onchange="importBackup(event)">
+<input type="file" id="headerLogoInput" accept="image/*" style="display: none;" onchange="handleLogoUpload(event)">
+
+<script>
+  function id(elemId) { return document.getElementById(elemId); }
+  function triggerBackupRestore() {
+    document.getElementById('importFileInput')?.click();
+  }
+  console.log('✅ محاسبي جاهز، جميع الدوال محملة من app.js');
+</script>
+
+<script src="//cdn.jsdelivr.net/npm/eruda"></script>
+<script>eruda.init();</script>
+<script src="app.js"></script>
+
+</body>
+</html>
